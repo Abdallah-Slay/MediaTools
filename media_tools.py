@@ -140,6 +140,14 @@ def _tool_path(tool: str):
     return shutil.which(executable)
 
 
+def _set_window_icon(root):
+    if sys.platform != "win32":
+        return
+    bundle_root = getattr(sys, "_MEIPASS", None)
+    icon_root = Path(bundle_root) if bundle_root else Path(__file__).resolve().parent
+    root.iconbitmap(str(icon_root / "icon.ico"))
+
+
 def _tool_command(tool: str) -> str:
     return _tool_path(tool) or tool
 
@@ -1009,6 +1017,7 @@ class MediaToolApp(TabHelper):
     def __init__(self, root: ctk.CTk):
         self.root = root
         self.root.title(f"🎬  Media Tools  v{__version__}")
+        _set_window_icon(self.root)
         self.root.resizable(True, True)
         self._fit_window()
 
@@ -1920,6 +1929,7 @@ def show_startup_warning() -> bool:
     """Show the bilingual usage warning and return True only after confirmation."""
     dialog = ctk.CTk()
     dialog.title("تنبيه / Warning")
+    _set_window_icon(dialog)
     dialog.resizable(False, False)
 
     width, height = 620, 330

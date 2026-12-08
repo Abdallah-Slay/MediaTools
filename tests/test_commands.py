@@ -33,6 +33,23 @@ def test_bundled_tools_take_precedence_over_path(mt, monkeypatch, tmp_path):
     assert mt._tool_command("ffmpeg") == str(bundled)
 
 
+def test_window_icon_uses_bundled_ico_on_windows(mt, monkeypatch, tmp_path):
+    icon_path = tmp_path / "icon.ico"
+    icon_path.touch()
+    calls = []
+
+    class Root:
+        def iconbitmap(self, path):
+            calls.append(path)
+
+    monkeypatch.setattr(mt.sys, "platform", "win32")
+    monkeypatch.setattr(mt.sys, "_MEIPASS", str(tmp_path), raising=False)
+
+    mt._set_window_icon(Root())
+
+    assert calls == [str(icon_path)]
+
+
 def test_tool_missing_message_has_install_hint(mt):
     assert "pip install -U yt-dlp" in mt.tool_missing_message("yt-dlp")
     assert "ffmpeg" in mt.tool_missing_message("ffprobe")

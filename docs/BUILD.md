@@ -27,6 +27,9 @@ Build outputs:
 - Linux: `dist/MediaTools`
 - macOS: `dist/MediaTools.app`
 
+On Windows, `icon.ico` is used for the application window and executable icon and is bundled
+with the app.
+
 The requirements files do not pin versions, so pip selects the newest compatible packages.
 Packages installed into a shared Python environment may affect other projects using that
 environment. The build script refuses to modify OS-managed Python installations; if your

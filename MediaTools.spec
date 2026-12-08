@@ -13,6 +13,8 @@ if os.path.exists('README.md'):
     datas.append(('README.md', '.'))
 if os.path.exists('LICENSE'):
     datas.append(('LICENSE', '.'))
+if os.path.exists('icon.ico'):
+    datas.append(('icon.ico', '.'))
 
 binaries = []
 hiddenimports = ['customtkinter', 'CTkMessagebox', 'tkinter', 'PIL._tkinter_finder']

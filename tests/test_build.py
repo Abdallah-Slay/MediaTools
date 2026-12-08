@@ -1,3 +1,5 @@
+import sys
+
 import build
 
 
@@ -54,3 +56,29 @@ def test_linux_root_install_does_not_use_sudo(monkeypatch):
         ["apt-get", "update"],
         ["apt-get", "install", "-y", "ffmpeg"],
     ]
+
+
+def test_build_runs_pyinstaller_without_lint_or_tests(monkeypatch):
+    calls = []
+    monkeypatch.setattr(build.platform, "system", lambda: "Linux")
+    monkeypatch.setattr(build, "_run", lambda command, **kwargs: calls.append(command) or 0)
+
+    build._build()
+
+    assert calls == [[sys.executable, "-m", "PyInstaller", "MediaTools.spec", "--clean"]]
+
+
+def test_build_dependencies_exclude_development_tools(monkeypatch, tmp_path):
+    calls = []
+    monkeypatch.setattr(build.sys, "version_info", (3, 12))
+    monkeypatch.setattr(build.sys, "prefix", sys.prefix)
+    monkeypatch.setattr(build.sys, "base_prefix", sys.base_prefix)
+    monkeypatch.setattr(build.sysconfig, "get_path", lambda _name: str(tmp_path))
+    monkeypatch.setattr(build, "_run", lambda command, **kwargs: calls.append(command) or 0)
+
+    build._install_python_dependencies()
+
+    install_command = calls[-1]
+    assert install_command[-3:] == ["-r", "requirements.txt", "pyinstaller"]
+    assert "pytest" not in install_command
+    assert "ruff" not in install_command

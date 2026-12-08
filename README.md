@@ -51,9 +51,9 @@ Build the app:
 - **Windows:** run `build.bat`
 - **Linux / macOS:** run `python3 build.py`
 
-The build script installs or updates Python build dependencies and checks for `ffmpeg` and
-`ffprobe`, attempting to install them through the system package manager when needed. See
-**[build instructions](docs/BUILD.md)** for details and output locations.
+The build script installs or updates the app and PyInstaller dependencies and checks for
+`ffmpeg` and `ffprobe`, attempting to install them through the system package manager when
+needed. See **[build instructions](docs/BUILD.md)** for details and output locations.
 
 Every launch shows a bilingual usage notice; click **حسنًا** to continue.
 

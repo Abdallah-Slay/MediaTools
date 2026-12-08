@@ -18,9 +18,8 @@ python3 build.py
 ```
 
 The build script checks for `ffmpeg` and `ffprobe`, installs them through the detected system
-package manager if needed, installs or updates the Python build requirements, runs lint and
-tests, then builds the app for the current platform. The local build uses the installed tools
-from `PATH`.
+package manager if needed, installs or updates the runtime and PyInstaller requirements, then
+builds the app for the current platform. The local build uses the installed tools from `PATH`.
 
 Build outputs:
 

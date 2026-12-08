@@ -20,11 +20,11 @@ On Linux or macOS, run:
 python3 build.py
 ```
 
-The build script installs or updates the Python build requirements, runs lint and tests, and
-builds the app for the current system. It checks for `ffmpeg` and `ffprobe` and attempts to
-install them using the system package manager if they are missing. This may require administrator
-permission. If automatic installation is unavailable, install FFmpeg manually and make sure
-both commands are on `PATH`.
+The build script installs or updates the app and PyInstaller requirements, then builds the app
+for the current system. It checks for `ffmpeg` and `ffprobe` and attempts to install them using
+the system package manager if they are missing. This may require administrator permission. If
+automatic installation is unavailable, install FFmpeg manually and make sure both commands are
+on `PATH`.
 
 The app is created in the `dist` folder:
 

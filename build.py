@@ -154,7 +154,7 @@ def _install_python_dependencies():
         raise RuntimeError("Could not upgrade pip in the current user's Python packages.")
     if _run(pip + [
         "install", "--user", "--upgrade", "--upgrade-strategy", "eager",
-        "-r", "requirements-dev.txt",
+        "-r", "requirements.txt", "pyinstaller",
     ]) != 0:
         raise RuntimeError("Could not install or update the project dependencies.")
 
@@ -164,10 +164,6 @@ def _build():
         if _run([sys.executable, "create_icon.py"]) != 0:
             raise RuntimeError("Could not create the Windows application icon.")
 
-    if _run([sys.executable, "-m", "ruff", "check", "."]) != 0:
-        raise RuntimeError("Lint checks failed.")
-    if _run([sys.executable, "-m", "pytest"]) != 0:
-        raise RuntimeError("Tests failed.")
     if _run([sys.executable, "-m", "PyInstaller", "MediaTools.spec", "--clean"]) != 0:
         raise RuntimeError("PyInstaller failed to build the application.")
 

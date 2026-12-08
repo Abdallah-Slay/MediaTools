@@ -1,0 +1,19 @@
+# Tool configuration only — MediaTools is an application, not a pip package.
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]
+ignore = [
+    "E501",   # long lines (UI strings)
+    "E701", "E702",  # compact one-line guards used in the UI code
+    "E731",   # small lambdas
+    "E741",   # short loop names
+    "B904",   # raise-from inside except
+    "B023",   # closures inside loops are intentional in the UI code
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

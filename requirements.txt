@@ -1,0 +1,6 @@
+# Runtime dependencies (the app itself).
+# NOTE: yt-dlp and ffmpeg/ffprobe are also needed — see docs/INSTALL.md.
+customtkinter
+CTkMessagebox
+Pillow
+yt-dlp

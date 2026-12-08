@@ -1,13 +1,12 @@
 # Troubleshooting
 
 ### “yt-dlp was not found” / “ffmpeg was not found”
-Source and local builds need the tools on `PATH`; follow [INSTALL.md](INSTALL.md) and restart
-MediaTools. Official release packages bundle them, so reinstall the package from the official
-Releases page if a bundled tool is reported missing.
+Source runs and locally built apps need the tools on `PATH`; follow [INSTALL.md](INSTALL.md),
+then restart MediaTools.
 
 ### Downloads fail with `ERROR: …`
-1. Update MediaTools to its latest release; it includes the latest `yt-dlp`. For source runs,
-   update `yt-dlp` with `python -m pip install -U yt-dlp`.
+1. Update the source code and rebuild the app. For source runs, update `yt-dlp` with
+   `python -m pip install -U yt-dlp`.
 2. Open the link in a browser — private, age-restricted, members-only or region-locked videos
    can't be downloaded without extra yt-dlp options.
 3. The failure summary at the end shows yt-dlp's message for each link; include it when you
@@ -15,10 +14,10 @@ Releases page if a bundled tool is reported missing.
 
 ### A video downloads without sound / not in 1080p
 Not every video has every quality. MediaTools asks for the best streams up to the chosen height.
-Make sure **ffmpeg** is available — release packages bundle it; source runs need it on `PATH`.
+Make sure **ffmpeg** is available on `PATH`.
 
 ### Some buttons are cut off on my laptop
-Update to the latest version: the window now fits the usable screen (taskbar excluded) at any
+Update the source code and rebuild: the window fits the usable screen (taskbar excluded) at any
 display scale and every tab scrolls. If you still see a problem, please open an issue with your
 screen resolution and scale (Windows: *Settings → System → Display*).
 
@@ -32,16 +31,15 @@ MediaTools keeps Unicode names intact. If a *player* shows boxes or reversed tex
 player issue. File names are only stripped of characters Windows forbids (`< > : " / \ | ? *`).
 
 ### Windows SmartScreen or antivirus warns about MediaTools.exe
-The executable is built with PyInstaller and is not code-signed, which often triggers false
-positives. Verify the checksum ([SECURITY.md](../SECURITY.md#verifying-a-download)) or run from
-source.
+Locally built executables are not signed with a publicly trusted certificate, which can trigger
+warnings. Build from the project source and only run software you trust.
 
 ### macOS blocks MediaTools.app
-Release apps are not signed or notarized by Apple. Only open a release you trust, and allow it
-through macOS Privacy & Security settings if Gatekeeper blocks it.
+Locally built apps are not signed or notarized by Apple. Build from the project source and only
+open apps you trust; review macOS Privacy & Security settings if Gatekeeper blocks the app.
 
 ### `ModuleNotFoundError: No module named '_tkinter'` (Linux)
-Install the tkinter package for your distribution — see [INSTALL.md](INSTALL.md#linux).
+Install the tkinter package for your distribution — see [INSTALL.md](INSTALL.md).
 
 ### Still stuck?
 Open an issue with: OS + display scale, Python version if running from source, MediaTools

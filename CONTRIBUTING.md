@@ -33,9 +33,3 @@ pytest
   and put user-provided links after `--`.
 - Update `CHANGELOG.md` (the *Unreleased* section) and the docs if behaviour changes.
 - UI text is English; Arabic file names and titles must keep working (don't strip Unicode).
-
-## Releasing (maintainers)
-1. Update `__version__` in `media_tools.py` and `CHANGELOG.md`.
-2. Tag and push: `git tag v1.0.1 && git push origin v1.0.1`.
-3. The *Release* workflow builds Windows, Linux and macOS apps, publishes SHA-256 checksums
-   and build-provenance attestations.

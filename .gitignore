@@ -9,7 +9,6 @@ venv/
 # Build output
 build/
 dist/
-release-artifacts/
 vendor/
 icon.icns
 icon.iconset/

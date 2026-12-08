@@ -36,27 +36,34 @@ Also:
   progress bar and action button always stay visible. Works with mouse wheels **and touchpads**.
 - 🔒 **Private & local** — no accounts, no telemetry; the app has no network code of its own.
 
-## 🚀 Quick start
+## 🚀 Build and run
 
-### Option A — prebuilt app
-1. Download the build for your operating system from the
-   [Releases](https://github.com/Abdallah-Slay/MediaTools/releases) page:
-   `MediaTools-windows-x86_64.exe`, the `.deb` / `.AppImage` for Linux x86_64 or ARM64,
-   or the Intel / Apple Silicon macOS `.dmg`
-   (optionally [verify its checksum](SECURITY.md#verifying-a-download)).
-2. Install/open it as described in the platform-specific [installation steps](docs/INSTALL.md).
-   The release packages include `yt-dlp`, `ffmpeg`, and `ffprobe`; Python and separate tool
-   installs are not required.
+MediaTools is provided as source code; build it on the operating system where you plan to use it.
+Install Python 3.10 or later, then download the project:
 
-### Option B — run from source (Windows / Linux / macOS)
 ```bash
 git clone https://github.com/Abdallah-Slay/MediaTools.git
 cd MediaTools
+```
+
+Build the app:
+
+- **Windows:** run `build.bat`
+- **Linux / macOS:** run `python3 build.py`
+
+The build script installs or updates Python build dependencies and checks for `ffmpeg` and
+`ffprobe`, attempting to install them through the system package manager when needed. See
+**[build instructions](docs/BUILD.md)** for details and output locations.
+
+To run directly from source instead:
+
+```bash
 python -m pip install -r requirements.txt
 python media_tools.py
 ```
-Source runs need **yt-dlp**, **ffmpeg**, and **ffprobe** on PATH. Full, platform-specific steps
-(including `tkinter` on Linux) are in **[docs/INSTALL.md](docs/INSTALL.md)**.
+
+Source runs need **ffmpeg** and **ffprobe** on `PATH`; full setup steps, including Linux `tkinter`,
+are in **[docs/INSTALL.md](docs/INSTALL.md)**.
 
 ## 📚 Documentation
 - [Installation](docs/INSTALL.md)

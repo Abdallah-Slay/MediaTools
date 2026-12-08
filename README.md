@@ -55,6 +55,8 @@ The build script installs or updates Python build dependencies and checks for `f
 `ffprobe`, attempting to install them through the system package manager when needed. See
 **[build instructions](docs/BUILD.md)** for details and output locations.
 
+Every launch shows a bilingual usage notice; click **حسنًا** to continue.
+
 To run directly from source instead:
 
 ```bash

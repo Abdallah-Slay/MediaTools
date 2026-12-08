@@ -55,6 +55,99 @@ def test_old_separate_video_audio_tabs_are_merged(app):
     assert not any(n.strip().endswith(("Video", "Audio")) for n in names)
 
 
+@pytest.mark.parametrize("accepted", [True, False])
+def test_main_waits_for_warning_confirmation(mt, monkeypatch, accepted):
+    events = []
+
+    class Root:
+        def mainloop(self):
+            events.append("mainloop")
+
+    root = Root()
+    monkeypatch.setattr(
+        mt,
+        "show_startup_warning",
+        lambda: events.append("warning") or accepted,
+    )
+    monkeypatch.setattr(mt.ctk, "CTk", lambda: events.append("root") or root)
+    monkeypatch.setattr(mt, "MediaToolApp", lambda _root: events.append("app"))
+
+    mt.main()
+
+    expected = ["warning"]
+    if accepted:
+        expected.extend(("root", "app", "mainloop"))
+    assert events == expected
+
+
+def test_startup_warning_content_and_ok_button(mt, monkeypatch):
+    real_ctk = mt.ctk.CTk
+    displayed = {}
+
+    def create_dialog():
+        try:
+            dialog = real_ctk()
+        except Exception as exc:
+            pytest.skip(f"no display: {exc}")
+
+        dialog.mainloop = lambda: dialog.wait_window(dialog)
+
+        def inspect_and_accept():
+            try:
+                def descendants(widget):
+                    for child in widget.winfo_children():
+                        yield child
+                        yield from descendants(child)
+
+                widgets = list(descendants(dialog))
+                labels = [
+                    widget for widget in widgets
+                    if isinstance(widget, mt.ctk.CTkLabel)
+                ]
+                displayed["labels"] = [
+                    label.cget("text").replace("\u200f", "").replace("\u200e", "")
+                    for label in labels
+                ]
+                displayed["justifications"] = [
+                    label.cget("justify") for label in labels
+                ]
+                buttons = [
+                    widget for widget in widgets
+                    if isinstance(widget, mt.ctk.CTkButton)
+                ]
+                displayed["buttons"] = [button.cget("text") for button in buttons]
+                if buttons:
+                    buttons[0].invoke()
+            except Exception as exc:
+                displayed["error"] = exc
+            finally:
+                try:
+                    if dialog.winfo_exists():
+                        dialog.destroy()
+                except Exception:
+                    pass
+
+        dialog.after(100, inspect_and_accept)
+        return dialog
+
+    monkeypatch.setattr(mt.ctk, "CTk", create_dialog)
+
+    assert mt.show_startup_warning() is True
+    assert "error" not in displayed
+    assert displayed["labels"] == [
+        "⚠️ تنبيه",
+        "هذا البرنامج أداة للتحميل، وأنا أتبرأ من أي إساءة لاستخدامه. "
+        "استخدمه فيما يرضي الله، ولا تستخدمه في تنزيل أغانٍ أو أفلام تحتوي "
+        "على ما لا يرضي الله. والمسؤولية على المستخدم وحده.",
+        "⚠️ Warning",
+        "This is a downloading tool, and I disclaim any responsibility for its misuse. "
+        "Use it only in ways that please God, and do not use it to download songs or films "
+        "containing anything that displeases Him. You alone are responsible.",
+    ]
+    assert displayed["justifications"] == ["center"] * 4
+    assert displayed["buttons"] == ["حسنًا"]
+
+
 # ── scrolling (mouse wheel + touchpad) ───────────────────────────────────────
 class FakeWheel:
     """Minimal stand-in for a Tk wheel event."""

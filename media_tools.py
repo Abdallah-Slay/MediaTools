@@ -1916,8 +1916,100 @@ def _download_playlist(url, folder, mode, fmt_choice, afmt_choice,
     return done, failed, dest
 
 
-# ═══════════════════════════════════════════════════════════════════════════════
-if __name__ == "__main__":
+def show_startup_warning() -> bool:
+    """Show the bilingual usage warning and return True only after confirmation."""
+    dialog = ctk.CTk()
+    dialog.title("تنبيه / Warning")
+    dialog.resizable(False, False)
+
+    width, height = 620, 330
+    x = (dialog.winfo_screenwidth() - width) // 2
+    y = (dialog.winfo_screenheight() - height) // 2
+    dialog.geometry(f"{width}x{height}+{x}+{y}")
+
+    accepted = False
+
+    def accept():
+        nonlocal accepted
+        accepted = True
+        dialog.destroy()
+
+    heading_font = ctk.CTkFont(family="Segoe UI", size=17, weight="bold")
+    body_font = ctk.CTkFont(family="Segoe UI", size=14)
+    padding_x = 28
+
+    ctk.CTkLabel(
+        dialog,
+        text="\u200f⚠️ تنبيه\u200f",
+        font=heading_font,
+        justify="center",
+        anchor="center",
+    ).pack(fill="x", padx=padding_x, pady=(10, 3))
+    ctk.CTkLabel(
+        dialog,
+        text=(
+            "\u200fهذا البرنامج أداة للتحميل، وأنا أتبرأ من أي إساءة لاستخدامه. "
+            "استخدمه فيما يرضي الله، ولا تستخدمه في تنزيل أغانٍ أو أفلام تحتوي "
+            "على ما لا يرضي الله. والمسؤولية على المستخدم وحده.\u200f"
+        ),
+        font=body_font,
+        justify="center",
+        anchor="center",
+        wraplength=560,
+    ).pack(fill="x", padx=padding_x, pady=(0, 7))
+
+    ctk.CTkFrame(
+        dialog,
+        height=1,
+        corner_radius=0,
+        fg_color=("gray70", "gray30"),
+    ).pack(fill="x", padx=padding_x, pady=(2, 7))
+
+    ctk.CTkLabel(
+        dialog,
+        text="\u200e⚠️ Warning\u200e",
+        font=heading_font,
+        justify="center",
+        anchor="center",
+    ).pack(fill="x", padx=padding_x, pady=(0, 3))
+    ctk.CTkLabel(
+        dialog,
+        text=(
+            "\u200eThis is a downloading tool, and I disclaim any responsibility for its misuse. "
+            "Use it only in ways that please God, and do not use it to download songs or films "
+            "containing anything that displeases Him. You alone are responsible.\u200e"
+        ),
+        font=body_font,
+        justify="center",
+        anchor="center",
+        wraplength=560,
+    ).pack(fill="x", padx=padding_x, pady=(0, 2))
+
+    ctk.CTkButton(
+        dialog,
+        text="حسنًا",
+        width=100,
+        height=34,
+        font=body_font,
+        command=accept,
+    ).pack(pady=(8, 12))
+
+    dialog.protocol("WM_DELETE_WINDOW", dialog.destroy)
+    dialog.grab_set()
+    dialog.lift()
+    dialog.focus_force()
+    dialog.mainloop()
+    return accepted
+
+
+def main():
+    if not show_startup_warning():
+        return
     root = ctk.CTk()
     MediaToolApp(root)
     root.mainloop()
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+if __name__ == "__main__":
+    main()
